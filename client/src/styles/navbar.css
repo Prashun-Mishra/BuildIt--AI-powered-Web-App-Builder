@@ -1,0 +1,48 @@
+/* ── Base Navbar ──────────────────────────────────── */
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 1rem 5%; background: rgba(11, 13, 20, 0.8); border-bottom: 1px solid rgba(255,255,255,0.05); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 200; }
+.navbar-left { display: flex; align-items: center; gap: 2.5rem; }
+.navbar-brand { font-size: 1.4rem; font-weight: 800; display: flex; align-items: center; gap: 0.5rem; letter-spacing: -0.02em; color: #fff; text-decoration: none; transition: transform 0.2s; }
+.navbar-brand:hover { transform: scale(1.02); }
+.navbar-brand-mark { color: #00ffcc; }
+.navbar-links { display: flex; gap: 1.5rem; }
+.navbar-link { color: #94a3b8; font-size: 0.9rem; font-weight: 600; position: relative; padding: 0.5rem 0; text-decoration: none; transition: color 0.2s; }
+.navbar-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0%; height: 2px; background: #00ffcc; transition: width 0.3s ease; border-radius: 2px; }
+.navbar-link:hover, .navbar-link.active { color: #fff; }
+.navbar-link:hover::after, .navbar-link.active::after { width: 100%; }
+.navbar-right { display: flex; align-items: center; gap: 1.25rem; }
+.navbar-user { display: flex; align-items: center; gap: 0.6rem; }
+.navbar-user-badge { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #00ffcc, #3b82f6); color: #000; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; box-shadow: 0 4px 10px rgba(0,255,204,0.3); flex-shrink: 0; }
+.navbar-user-badge.large { width: 44px; height: 44px; font-size: 1.1rem; }
+.navbar-username { font-size: 0.95rem; font-weight: 500; color: #f8fafc; }
+.navbar-logout { background: rgba(255,255,255,0.05); color: #cbd5e1; font-size: 0.85rem; font-weight: 600; border: 1px solid rgba(255,255,255,0.1); padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer; transition: all 0.2s; }
+.navbar-logout:hover { color: #fff; background: rgba(239, 68, 68, 0.2); border-color: rgba(239, 68, 68, 0.4); }
+
+/* ── Hamburger — hidden on desktop ───────────────── */
+.navbar-hamburger { display: none; flex-direction: column; justify-content: center; gap: 5px; background: none; border: none; cursor: pointer; padding: 0.4rem; width: 38px; height: 38px; border-radius: 8px; transition: background 0.2s; }
+.navbar-hamburger:hover { background: rgba(255,255,255,0.06); }
+.navbar-hamburger span { display: block; height: 2px; background: #cbd5e1; border-radius: 2px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); transform-origin: center; width: 22px; }
+.navbar-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.navbar-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.navbar-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ── Slide-in Drawer — mobile only ───────────────── */
+.navbar-drawer { position: fixed; inset: 0; z-index: 300; background: rgba(0,0,0,0.45); backdrop-filter: blur(4px); animation: drawerFadeIn 0.2s ease; }
+.navbar-drawer-inner { position: absolute; top: 65px; right: 0; width: 240px; height: calc(100vh - 65px); background: #0d0e1a; border-left: 1px solid rgba(255,255,255,0.07); display: flex; flex-direction: column; gap: 0.5rem; padding: 1.25rem 1rem; animation: drawerSlideIn 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+.navbar-drawer-user { display: flex; align-items: center; gap: 0.75rem; padding-bottom: 1rem; margin-bottom: 0.25rem; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.navbar-drawer-link { display: block; color: #94a3b8; font-size: 0.95rem; font-weight: 600; text-decoration: none; padding: 0.7rem 0.9rem; border-radius: 10px; transition: all 0.2s; }
+.navbar-drawer-link:hover, .navbar-drawer-link.active { background: rgba(99,102,241,0.12); color: #fff; }
+.drawer-logout { width: 100%; text-align: left; padding: 0.7rem 0.9rem; border-radius: 10px; margin-top: auto; font-size: 0.95rem; }
+
+/* ── Mobile Breakpoint ────────────────────────────── */
+@media (max-width: 768px) {
+  .navbar-links { display: none; }
+  .navbar-right { display: none; }
+  .navbar-hamburger { display: flex; }
+}
+@media (min-width: 769px) {
+  .navbar-drawer { display: none !important; }
+  .navbar-hamburger { display: none !important; }
+}
+
+@keyframes drawerFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes drawerSlideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
