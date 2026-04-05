@@ -12,26 +12,66 @@ BuildIt is an elite, full-stack AI website builder that transforms natural langu
 - **Code Editor**: Integrated code editor to view and manually tweak the AI-generated source code.
 - **Authentication**: Secure JWT-based user authentication system.
 
-## 🛠️ Tech Stack
+## 🛠️ Tech Stack & Ecosystem
 
-**Frontend**
+**Frontend (Client)**
 - **Framework**: React.js (Vite)
-- **Styling**: Vanilla CSS with custom CSS variable theming, flexbox/grid
+- **Styling**: Vanilla CSS, Flexbox, CSS Grid, Custom properties for Theming
+- **State Management**: React Hooks & Context API
 - **Routing**: React Router DOM (v6)
-- **Animations**: Lenis (Smooth Scrolling)
+- **Animations**: Lenis (Smooth Scrolling), CSS `@keyframes`
+- **Editor**: Code highlighting for the built-in code editor
+- **Network**: Axios for API calls
 
-**Backend**
-- **Runtime**: Node.js & Express.js
-- **Database**: MongoDB via Mongoose
-- **Authentication**: JSON Web Tokens (JWT) & bcryptjs
+**Backend (Server)**
+- **Runtime**: Node.js
+- **Framework**: Express.js
+- **Database**: MongoDB via Mongoose ODM
+- **Authentication**: Custom JWT (JSON Web Tokens) Implementation & bcryptjs
 - **AI Integration**: Google GenAI SDK (`@google/genai`)
 
 ## 🏗️ System Architecture
 
-The application operates on a modern decoupled client-server architecture:
-- **Client**: A React SPA that handles UI state, authentication cookies, generation loaders, and the builder environment layout.
-- **Server**: An Express REST API that handles user sessions, project CRUD, and serves as the secure backend intermediary for the Gemini API.
-- **Database**: MongoDB stores User profiles, Projects (storing visibility states `isPublic`), and an array of Code Versions/Chat History per project.
+The application operates on a modern decoupled client-server architecture. Below is a high-level visual representation of how the system interacts:
+
+```mermaid
+graph TD
+    subgraph Client ["Frontend (React SPA)"]
+        UI["UI Components & Layout"]
+        AuthCtx["Auth Context"]
+        Editor["Code Editor"]
+        Preview["Live Sandboxed Iframe"]
+    end
+
+    subgraph Backend ["Backend (Node/Express API)"]
+        Middleware["JWT Auth Middleware"]
+        AuthAPI["Auth Routes (/api/auth)"]
+        ProjectAPI["Project Routes (/api/projects)"]
+        GenAPI["AI Generation Routes (/api/generate)"]
+    end
+
+    subgraph External ["External Services"]
+        DB[("MongoDB Atlas")]
+        Gemini["Google Gemini 2.0 API"]
+    end
+
+    %% Client Interactions
+    UI --> AuthCtx
+    UI <--> Editor
+    UI --> Preview
+    
+    %% API Requests
+    AuthCtx <-->|Login/Tokens| AuthAPI
+    UI <-->|CRUD + HTTP| Middleware
+    Middleware --> ProjectAPI
+    Middleware --> GenAPI
+
+    %% Backend to External
+    AuthAPI <--> DB
+    ProjectAPI <--> DB
+    GenAPI <--> DB
+    GenAPI <-->|Prompts & Tokens| Gemini
+```
 
 ## 🔌 API Endpoints
 
