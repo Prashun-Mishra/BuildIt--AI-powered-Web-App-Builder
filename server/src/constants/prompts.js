@@ -114,8 +114,7 @@ The result should feel like:
 - A live Framer/Apple-level experience
 
 The user should say:
-"This looks like a $10,000 design."
-`;
+"This looks like a $10,000 design."`;
 
 export const buildGenerationPrompt = (messages, currentCode, userPrompt) => {
   let prompt = SYSTEM_PROMPT + '\n\n';

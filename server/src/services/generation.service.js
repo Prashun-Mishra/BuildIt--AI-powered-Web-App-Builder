@@ -15,6 +15,7 @@ export const generateCode = async (projectId, userId, userPrompt) => {
   const aiResponse = await askGemini(fullPrompt);
 
   const { description, code } = parseGenerationResponse(aiResponse);
+  const assistantMessage = description || 'Here is your generated code.';
 
   project.messages.push({
     role: 'user',
@@ -24,7 +25,7 @@ export const generateCode = async (projectId, userId, userPrompt) => {
 
   project.messages.push({
     role: 'assistant',
-    content: description || 'Here is your generated code.',
+    content: assistantMessage,
     timestamp: new Date(),
   });
 
@@ -35,8 +36,11 @@ export const generateCode = async (projectId, userId, userPrompt) => {
       createdAt: new Date(),
     });
   }
-   if (code) {
+  if (code) {
     project.generatedCode = code;
+  } else if (!project.generatedCode) {
+    // Keep UI informative if model does not return a code block.
+    project.generatedCode = '';
   }
 
   if (project.title === 'Untitled Project' && project.messages.length <= 2) {
@@ -51,7 +55,7 @@ export const generateCode = async (projectId, userId, userPrompt) => {
   return {
     message: {
       role: 'assistant',
-      content: description || 'Here is your generated code.',
+      content: assistantMessage,
       timestamp: new Date(),
     },
     generatedCode: project.generatedCode,
