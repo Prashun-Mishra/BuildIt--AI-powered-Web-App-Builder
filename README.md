@@ -132,5 +132,53 @@ graph TD
    - Start the backend (from `/server`): `node server.js`
    - Start the frontend (from `/client`): `npm run dev`
 
+## 🌍 Production Deployment (Recruiter Ready)
+
+Best setup:
+- `client` on **Vercel** (fast global CDN + HTTPS)
+- `server` on **Render** (easy Node API hosting + env secrets)
+
+### 1) Deploy Backend on Render
+
+Create a new **Web Service** from this repo with:
+- Root directory: `server`
+- Build command: `npm install`
+- Start command: `npm start`
+
+Set environment variables in Render:
+- `PORT=5000`
+- `MONGODB_URI=<your-atlas-uri>`
+- `JWT_SECRET=<long-random-secret>`
+- `JWT_EXPIRES_IN=7d`
+- `GEMINI_API_KEY=<your-google-api-key>`
+- `CLIENT_URLS=https://<your-vercel-domain>`
+
+After deploy, copy backend URL:
+- `https://<your-backend>.onrender.com`
+
+### 2) Deploy Frontend on Vercel
+
+Create a new Vercel project from this same repo:
+- Root directory: `client`
+- Build command: `npm run build`
+- Output directory: `dist`
+
+Set Vercel env variable:
+- `VITE_API_BASE_URL=https://<your-backend>.onrender.com/api`
+
+Redeploy frontend after setting env var.
+
+### 3) Final CORS Update
+
+After Vercel gives your final URL, ensure Render `CLIENT_URLS` includes it, for example:
+- `CLIENT_URLS=https://buildit-ai-powered-web-app-builder.vercel.app`
+
+### 4) Share With Recruiters
+
+Share:
+- Vercel URL (live app)
+- GitHub repo URL
+- Optional 60-90 second Loom demo for extra impact
+
 ---
 *Built with passion by Prashun Mishra.*
