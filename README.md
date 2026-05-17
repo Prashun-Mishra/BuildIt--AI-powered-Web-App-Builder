@@ -1,16 +1,20 @@
 # 🚀 BuildIt — AI-Powered Web App Builder
 
+**🌟 Live Demo:** [https://build-it-ai-powered-web-app-builder.vercel.app/](https://build-it-ai-powered-web-app-builder.vercel.app/)
+
 BuildIt is an elite, full-stack AI website builder that transforms natural language prompts into stunning, premium, production-ready web applications. Built with the MERN stack and powered by Google's Gemini AI, BuildIt acts as a world-class UI/UX engineer right in your browser.
 
 ## ✨ Key Features
 
 - **Brain-to-Browser AI Generation**: Uses Gemini to instantly scaffold stunning websites with HTML, CSS, and JS all in one optimized bundle.
 - **Premium Design Enforcement**: The AI prompt is heavily engineered to enforce modern aesthetics (like Apple, Stripe, Linear), including glassmorphism, glowing gradients, responsive layouts, and fluid animations.
-- **Live Interactive Preview**: Instantly view generated code in a sandboxed iframe.
+- **Live Interactive Preview**: Instantly view generated code in a sandboxed iframe without leaving the platform.
 - **Responsive Testing Controls**: One-click toggles to preview your generated site on Desktop, Tablet, and Mobile views alongside a true Full-Screen mode.
 - **Community Hub**: A built-in community page where users can publish their projects, letting others view and get inspired by public applications.
-- **Code Editor**: Integrated code editor to view and manually tweak the AI-generated source code.
-- **Authentication**: Secure JWT-based user authentication system.
+- **Integrated Code Editor**: Built-in, syntax-highlighted code editor to view, debug, and manually tweak the AI-generated source code.
+- **Iterative Chat Interface**: Continuously prompt the AI to refine, update, or completely overhaul the generated UI, maintaining full context of previous iterations.
+- **Secure Authentication**: Robust JWT-based user authentication system allowing users to securely save and manage their personalized projects.
+- **Role-Based Access & Ownership**: Ensures users can only edit their own projects while still safely exploring public community builds.
 
 ## 🛠️ Tech Stack & Ecosystem
 
@@ -22,6 +26,7 @@ BuildIt is an elite, full-stack AI website builder that transforms natural langu
 - **Animations**: Lenis (Smooth Scrolling), CSS `@keyframes`
 - **Editor**: Code highlighting for the built-in code editor
 - **Network**: Axios for API calls
+- **Hosting**: Vercel
 
 **Backend (Server)**
 - **Runtime**: Node.js
@@ -29,6 +34,7 @@ BuildIt is an elite, full-stack AI website builder that transforms natural langu
 - **Database**: MongoDB via Mongoose ODM
 - **Authentication**: Custom JWT (JSON Web Tokens) Implementation & bcryptjs
 - **AI Integration**: Google GenAI SDK (`@google/genai`)
+- **Hosting**: Render
 
 ## 🏗️ System Architecture
 
@@ -92,7 +98,7 @@ graph TD
 ### AI Generation (`/api/generate`)
 - `POST /:projectId` — Sends the project's chat history + the new user prompt to the Gemini model, receives the code, updates the project document with a new version, and returns the generated UI.
 
-## 🚀 Getting Started
+## 🚀 Getting Started Locally
 
 ### Prerequisites
 - Node.js (v18+)
@@ -127,58 +133,14 @@ graph TD
    JWT_SECRET=your_super_secret_jwt_key
    GEMINI_API_KEY=your_gemini_api_key
    ```
+   Create a `.env` file in the `client` directory:
+   ```env
+   VITE_API_BASE_URL=http://localhost:5000/api
+   ```
 
 5. **Run the Application**
    - Start the backend (from `/server`): `node server.js`
    - Start the frontend (from `/client`): `npm run dev`
-
-## 🌍 Production Deployment (Recruiter Ready)
-
-Best setup:
-- `client` on **Vercel** (fast global CDN + HTTPS)
-- `server` on **Render** (easy Node API hosting + env secrets)
-
-### 1) Deploy Backend on Render
-
-Create a new **Web Service** from this repo with:
-- Root directory: `server`
-- Build command: `npm install`
-- Start command: `npm start`
-
-Set environment variables in Render:
-- `PORT=5000`
-- `MONGODB_URI=<your-atlas-uri>`
-- `JWT_SECRET=<long-random-secret>`
-- `JWT_EXPIRES_IN=7d`
-- `GEMINI_API_KEY=<your-google-api-key>`
-- `CLIENT_URLS=https://<your-vercel-domain>`
-
-After deploy, copy backend URL:
-- `https://<your-backend>.onrender.com`
-
-### 2) Deploy Frontend on Vercel
-
-Create a new Vercel project from this same repo:
-- Root directory: `client`
-- Build command: `npm run build`
-- Output directory: `dist`
-
-Set Vercel env variable:
-- `VITE_API_BASE_URL=https://<your-backend>.onrender.com/api`
-
-Redeploy frontend after setting env var.
-
-### 3) Final CORS Update
-
-After Vercel gives your final URL, ensure Render `CLIENT_URLS` includes it, for example:
-- `CLIENT_URLS=https://buildit-ai-powered-web-app-builder.vercel.app`
-
-### 4) Share With Recruiters
-
-Share:
-- Vercel URL (live app)
-- GitHub repo URL
-- Optional 60-90 second Loom demo for extra impact
 
 ---
 *Built with passion by Prashun Mishra.*
